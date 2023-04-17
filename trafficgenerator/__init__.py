@@ -1,1 +1,0 @@
-from trafficgenerator.websession import WebSession

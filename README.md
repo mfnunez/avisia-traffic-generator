@@ -96,6 +96,9 @@ Others ressources :
   * [Selenium on K8s](https://www.swtestacademy.com/selenium-kubernetes-scalable-parallel-tests/)
   * [Docker Selenium](https://github.com/SeleniumHQ/docker-selenium)
 ## Contributing
+We use a dedicated email for developement purpose
+  * email : avisiatrafficgenerator@gmail.com
+  * password : Avisia4321!
 
 tag : 
   * utm_source

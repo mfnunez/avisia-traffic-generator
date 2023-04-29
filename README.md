@@ -23,6 +23,10 @@ Firstly you need to clone the project and install python dependencies
 git clone ...
 cd avisiawebtraffic
 
+# Create dedicated env and activate it
+python3 -m venv venv
+source venv/bin/activate
+
 # Install dependencies
 pip install -r requirements.txt
 ```

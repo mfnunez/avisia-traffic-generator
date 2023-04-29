@@ -6,40 +6,29 @@ from selenium.webdriver.common.by import By
 import pandas as pd
 import logging
 import toolbox as toolbox
-
+from pathlib import Path
 
 # Import actions
 pd.set_option('display.max_colwidth', None)
-    # Homepage
-with open('parameter files\homepage_actions.json') as js:
-    hp_actions = pd.read_json(js)
-    # Category page
-with open('parameter files/category_actions.json') as js:
-    category_actions = pd.read_json(js)
-    # Product Page
-with open('parameter files\productpage_actions.json') as js:
-    productpage_actions = pd.read_json(js)
-    # Connexion Page
-with open('parameter files\connexion_actions.json') as js:
-    connexion_actions = pd.read_json(js)
-    # Navigation accross pages
-with open('parameter files\pagesnav_actions.json') as js:
-    pagesnav_actions = pd.read_json(js)
-    # Cart, Modal and Product Pages parameters
-with open('parameter files\conversion_actions.json') as js:
-    conversion_actions = pd.read_json(js)
-    # Cart actions
-with open('parameter files\cart_actions.json') as js:
-    cart_actions = pd.read_json(js)
-    # User information
-with open('parameter files/user_informations.json') as js:
-    user_informations = pd.read_json(js)
+base_path = Path('parameter files')
+
+hp_actions = pd.read_json(base_path / 'homepage_actions.json')              # Homepage
+category_actions = pd.read_json(base_path / 'category_actions.json')        # Category page
+productpage_actions = pd.read_json(base_path / 'productpage_actions.json')  # Product Page
+connexion_actions = pd.read_json(base_path / 'connexion_actions.json')      # Connexion Page
+pagesnav_actions = pd.read_json(base_path / 'pagesnav_actions.json')        # Navigation accross pages
+conversion_actions = pd.read_json(base_path / 'conversion_actions.json')    # Cart, Modal and Product Pages parameters
+cart_actions = pd.read_json(base_path / 'cart_actions.json')                # Cart actions
+user_informations = pd.read_json(base_path / 'user_informations.json')      # User information
 
 
 ## COMPILATION #################
 
 # Driver
-driver = webdriver.Chrome('C:/Program Files/chromedriver_win32/chromedriver')
+driver = webdriver.Remote(
+    command_executor='http://127.0.0.1:4444/wd/hub',
+    options=webdriver.ChromeOptions()
+)
 driver.implicitly_wait(2) # seconds
 driver.get("https://avisia-tools.fr/site-formation-ecommerce/")
 

@@ -47,20 +47,15 @@ docker run -d -p 4444:4444 -p 7900:7900 --shm-size="2g" seleniarm/standalone-chr
 
 **Cloud Run solution**
 ```bash
-# You need to instal Google cloud sdk
-# Follow thie official guide : https://cloud.google.com/sdk/docs/install
+# You need to install the Google Cloud SDK
+# Follow this official guide : https://cloud.google.com/sdk/docs/install
 
-# Push the image to Container Registry
-docker pull selenium/standalone-chrome
-docker image tag selenium/standalone-chrome eu.gcr.io/avisia-traffic-generator/standalone-chrome
-docker push eu.gcr.io/avisia-traffic-generator/standalone-chrome
-
-# Deploy container
-gcloud run deploy selenium-standalone --image eu.gcr.io/avisia-traffic-generator/standalone-chrome --port 4444 --memory 2G
+# Deploy selenium container from docker hub
+gcloud run deploy selenium-standalone --image selenium/standalone-chrome --no-allow-unauthenticated --region europe-west1 --port 4444 --memory 2G
 
 # Optionally proxies service
 # More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
-gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator
+gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator --port=4444
 ```
 ## Usage
 

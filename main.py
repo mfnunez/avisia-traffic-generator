@@ -26,7 +26,7 @@ user_informations = pd.read_json(base_path / 'user_informations.json')      # Us
 
 # Driver
 driver = webdriver.Remote(
-    command_executor='http://127.0.0.1:4444/wd/hub',
+    command_executor='http://host.docker.internal:4444/wd/hub', # http://127.0.0.1:4444/wd/hub if running outside container
     options=webdriver.ChromeOptions()
 )
 driver.implicitly_wait(2) # seconds

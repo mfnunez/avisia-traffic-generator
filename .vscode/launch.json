@@ -1,6 +1,31 @@
 {
     "configurations": [
         {
+            "name": "Cloud Run: Run/Debug Locally",
+            "type": "cloudcode.cloudrun",
+            "request": "launch",
+            "build": {
+                "docker": {
+                    "path": "Dockerfile"
+                }
+            },
+            "image": "traffic-generator",
+            "service": {
+                "name": "traffic-generator",
+                "containerPort": 8080,
+                "serviceAccountName": "sa-selenium@avisia-traffic-generator.iam.gserviceaccount.com",
+                "resources": {
+                    "limits": {
+                        "memory": "256Mi"
+                    }
+                }
+            },
+            "target": {
+                "minikube": {}
+            },
+            "watch": true
+        },
+        {
             "name": "Docker: Python - General",
             "type": "docker",
             "request": "launch",

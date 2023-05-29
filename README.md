@@ -29,7 +29,14 @@ source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Create .env file for envorinment variable
+echo 'WEBDRIVER_HOST="URL"
+WEBDRIVER_REMOTE="YES/NO"
+GOOGLE_APPLICATION_CREDENTIALS="PATH_TO_CREDENTIALS"' > .env
 ```
+
+## Usage
 
 To simulate web browser we use container, you can proceed in two different ways : 
   * you can run it locally with docker 
@@ -56,16 +63,26 @@ gcloud run deploy selenium-standalone --image selenium/standalone-chrome --no-al
 # Optionally proxies service
 # More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
 gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator --port=4444
-```
-## Usage
 
-A few examples of useful commands and/or tasks.
+# Deploy calling app to cloud run
+docker build -t europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling .
+
+docker push europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling
+
+gcloud run deploy selenium-calling \
+	--image europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling \
+  --service-account sa-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com \
+  --set-env-vars WEBDRIVER_HOST="https://selenium-standalone-2e6uhopbea-ew.a.run.app/wd/hub",WEBDRIVER_REMOTE="YES",WEBDRIVER_AUTH="YES" \
+  --allow-unauthenticated \
+  --memory 1G
 
 ```
-$ First example
-$ Second example
-$ And keep this in mind
-```
+
+You can follow the live web session when the algo run on the remote webdriver 
+  * Go to the URL of your remote webdriver ('http://localhost:4444' with the previous example)
+  * Go to the session tab
+  * Click on the camero icon on the live session
+  * Enter the password 'secret' when prompted
 
 ## Deployment
 
@@ -90,6 +107,8 @@ Others ressources :
   * [MOON - Commercial browser automation](https://github.com/aerokube/moon/)
   * [Selenium on K8s](https://www.swtestacademy.com/selenium-kubernetes-scalable-parallel-tests/)
   * [Docker Selenium](https://github.com/SeleniumHQ/docker-selenium)
+  * [Selenium remote with auth](https://www.roelpeters.be/how-to-deploy-a-scraping-script-and-selenium-in-google-cloud-run/)
+  * [Selenium remote with VPC](https://medium.com/@sutardhiraj98/cloud-run-service-to-service-communication-using-serverless-vpc-connector-3031343ee8a8)
 ## Contributing
 We use a dedicated email for developement purpose
   * email : avisiatrafficgenerator@gmail.com
@@ -106,10 +125,6 @@ Level in GA
   2. Action
   3. Label
 
-## To Do
-  * push gitlab
-  * Ajout au panier (fiche / modal)
-  * operationaliser sous GCP (Docker, VM, Scheduler ...)
 
 ## Backlog
   * Checkout 

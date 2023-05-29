@@ -5,8 +5,15 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 import pandas as pd
 import logging
-import toolbox as toolbox
 from pathlib import Path
+from os import environ as env
+
+from dotenv import load_dotenv
+
+import toolbox as toolbox
+
+## Import env variable
+load_dotenv()
 
 # Import actions
 pd.set_option('display.max_colwidth', None)
@@ -25,10 +32,15 @@ user_informations = pd.read_json(base_path / 'user_informations.json')      # Us
 ## COMPILATION #################
 
 # Driver
-driver = webdriver.Remote(
-    command_executor='http://host.docker.internal:4444/wd/hub', # http://127.0.0.1:4444/wd/hub if running outside container
-    options=webdriver.ChromeOptions()
-)
+
+if env['WEBDRIVER_REMOTE']:
+    driver = webdriver.Remote(
+        command_executor=env['WEBDRIVER_HOST'], # 'http://host.docker.internal:4444/wd/hub'
+        options=webdriver.ChromeOptions()
+    )
+else:
+    driver = webdriver.Chrome(env['WEBDRIVER_HOST'])
+
 driver.implicitly_wait(2) # seconds
 driver.get("https://avisia-tools.fr/site-formation-ecommerce/")
 

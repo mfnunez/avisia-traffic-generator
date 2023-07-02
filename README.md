@@ -57,8 +57,30 @@ docker run -d -p 4444:4444 -p 7900:7900 --shm-size="2g" seleniarm/standalone-chr
 # You need to install the Google Cloud SDK
 # Follow this official guide : https://cloud.google.com/sdk/docs/install
 
-# Deploy selenium container from docker hub
-gcloud run deploy selenium-standalone --image selenium/standalone-chrome --no-allow-unauthenticated --region europe-west1 --port 4444 --memory 2G
+# [Public] Deploy selenium container from docker hub
+gcloud run deploy selenium-hub-chrome \
+  --image=selenium/standalone-chrome \
+  --allow-unauthenticated \
+  --port=4444 \
+  --memory=2Gi \
+  --clear-vpc-connector \
+  --ingress=all \
+  --region=europe-west1 \
+  --project=avisia-traffic-generator \
+  --set-env-vars SE_NODE_SESSION_TIMEOUT=10000
+
+
+# [Private] Deploy selenium container from docker hub
+gcloud run deploy selenium-hub-chrome \
+  --image=selenium/standalone-chrome \
+  --allow-unauthenticated \
+  --port=4444 \
+  --memory=2Gi \
+  --vpc-connector=projects/avisia-traffic-generator/locations/europe-west1/connectors/selenium-vpc \
+  --vpc-egress=all-traffic \
+  --ingress=internal-and-cloud-load-balancing \
+  --region=europe-west1 \
+  --project=avisia-traffic-generator
 
 # Optionally proxies service
 # More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
@@ -72,9 +94,13 @@ docker push europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-callin
 gcloud run deploy selenium-calling \
 	--image europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling \
   --service-account sa-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com \
-  --set-env-vars WEBDRIVER_HOST="https://selenium-standalone-2e6uhopbea-ew.a.run.app/wd/hub",WEBDRIVER_REMOTE="YES",WEBDRIVER_AUTH="YES" \
+  --set-env-vars WEBDRIVER_HOST=https://selenium-hub-chrome-2e6uhopbea-ew.a.run.app/wd/hub \
+  --set-env-vars WEBDRIVER_REMOTE=YES \
   --allow-unauthenticated \
   --memory 1G
+
+# Kill active selenium session
+curl -X "DELETE" https://<SELENIUM GRID HOST>/session/<sessionId>
 
 ```
 

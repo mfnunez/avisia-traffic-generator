@@ -32,14 +32,20 @@ user_informations = pd.read_json(base_path / 'user_informations.json')      # Us
 ## COMPILATION #################
 
 # Driver
-
+if env['WEBDRIVER_TYPE'] == "FIREFOX":
+    remote_webdriver = webdriver.FirefoxOptions
+    local_webdriver = webdriver.Firefox
+else:
+    remote_webdriver = webdriver.ChromeOptions
+    local_webdriver = webdriver.Chrome
+    
 if env['WEBDRIVER_REMOTE']:
     driver = webdriver.Remote(
         command_executor=env['WEBDRIVER_HOST'], # 'http://host.docker.internal:4444/wd/hub'
-        options=webdriver.ChromeOptions()
+        options=remote_webdriver()
     )
 else:
-    driver = webdriver.Chrome(env['WEBDRIVER_HOST'])
+    driver = local_webdriver(env['WEBDRIVER_HOST'])
 
 driver.implicitly_wait(2) # seconds
 driver.get("https://avisia-tools.fr/site-formation-ecommerce/")

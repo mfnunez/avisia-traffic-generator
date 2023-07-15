@@ -38,9 +38,12 @@ GOOGLE_APPLICATION_CREDENTIALS="PATH_TO_CREDENTIALS"' > .env
 
 ## Usage
 
-To simulate web browser we use container, you can proceed in two different ways : 
-  * you can run it locally with docker 
-  * or you can run it into the corresponding GCP project via Cloud Run
+To simulate web browser we can use container, you can proceed in different ways : 
+  * Without Docker
+    * Download the webdriver locally
+  * With Docker
+    * you can run it locally with docker 
+    * or you can run it into the corresponding GCP project via Cloud Run
 
 **Docker solution**
 ```bash
@@ -57,8 +60,8 @@ docker run -d -p 4444:4444 -p 7900:7900 --shm-size="2g" seleniarm/standalone-chr
 # You need to install the Google Cloud SDK
 # Follow this official guide : https://cloud.google.com/sdk/docs/install
 
-# [Public] Deploy selenium container from docker hub
-gcloud run deploy selenium-hub-chrome \
+# Deploy selenium container from docker hub
+gcloud run deploy selenium-dev \
   --image=selenium/standalone-chrome \
   --allow-unauthenticated \
   --port=4444 \
@@ -66,12 +69,70 @@ gcloud run deploy selenium-hub-chrome \
   --clear-vpc-connector \
   --ingress=all \
   --region=europe-west1 \
+  --project=avisia-traffic-generator 
+
+# Optionally proxies service
+# More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
+gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator --port=4444
+
+# Deploy with 8 concurrent sessions
+gcloud run deploy standalone-chrome \
+  --image=selenium/standalone-chrome \
+  --allow-unauthenticated \
+  --port=4444 \
+  --cpu 8 \
+  --memory=16Gi \
+  --clear-vpc-connector \
+  --ingress=all \
+  --region=europe-west1 \
   --project=avisia-traffic-generator \
-  --set-env-vars SE_NODE_SESSION_TIMEOUT=10000
+  --set-env-vars SE_NODE_MAX_SESSIONS=8
+```
 
+You can follow the live web session when the algo run on the remote webdriver 
+  * Go to the URL of your remote webdriver
+  * Go to the session tab
+  * Click on the camero icon on the live session
+  * Enter the password 'secret' when prompted
 
+## Deployment
+Deploy the traffic generator job to Cloud Run, but first get the URL of the webdriver
+
+```bash
+# Deploy calling app to cloud run jobs
+docker build --platform linux/amd64 -t europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling .
+
+docker push europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling
+
+gcloud run jobs deploy chrome-exec \
+  --image europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling \
+  --set-env-vars WEBDRIVER_HOST=<URL> \
+  --set-env-vars WEBDRIVER_REMOTE=YES \
+  --set-env-vars WEBDRIVER_TYPE=<CHROME/FIREFOX> \
+  --memory 1G 
+```
+
+You can deploy the webdriver if needed
+```bash
+# Deploy with 8 concurrent sessions
+gcloud run deploy standalone-chrome \
+  --image=selenium/standalone-chrome \
+  --allow-unauthenticated \
+  --port=4444 \
+  --cpu 8 \
+  --memory=16Gi \
+  --clear-vpc-connector \
+  --ingress=all \
+  --region=europe-west1 \
+  --project=avisia-traffic-generator \
+  --set-env-vars SE_NODE_MAX_SESSIONS=8
+```
+
+## Useful
+Deploy a private cloud run service
+```bash
 # [Private] Deploy selenium container from docker hub
-gcloud run deploy selenium-hub-chrome \
+gcloud run deploy private-chrome \
   --image=selenium/standalone-chrome \
   --allow-unauthenticated \
   --port=4444 \
@@ -81,38 +142,13 @@ gcloud run deploy selenium-hub-chrome \
   --ingress=internal-and-cloud-load-balancing \
   --region=europe-west1 \
   --project=avisia-traffic-generator
-
-# Optionally proxies service
-# More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
-gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator --port=4444
-
-# Deploy calling app to cloud run
-docker build -t europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling .
-
-docker push europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling
-
-gcloud run deploy selenium-calling \
-	--image europe-west1-docker.pkg.dev/avisia-traffic-generator/selenium-calling/selenium-calling \
-  --service-account sa-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com \
-  --set-env-vars WEBDRIVER_HOST=https://selenium-hub-chrome-2e6uhopbea-ew.a.run.app/wd/hub \
-  --set-env-vars WEBDRIVER_REMOTE=YES \
-  --allow-unauthenticated \
-  --memory 1G
-
-# Kill active selenium session
-curl -X "DELETE" https://<SELENIUM GRID HOST>/session/<sessionId>
-
 ```
 
-You can follow the live web session when the algo run on the remote webdriver 
-  * Go to the URL of your remote webdriver ('http://localhost:4444' with the previous example)
-  * Go to the session tab
-  * Click on the camero icon on the live session
-  * Enter the password 'secret' when prompted
-
-## Deployment
-
-## Support
+If you want to kill the session on the remote webdrive
+```bash
+# Kill active selenium session
+curl -X "DELETE" https://<SELENIUM GRID HOST>/session/<sessionId>
+```
 
 ## Additionnal Documentation
 readme for docker selenium images :

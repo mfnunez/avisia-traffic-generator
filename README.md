@@ -74,19 +74,6 @@ gcloud run deploy selenium-dev \
 # Optionally proxies service
 # More info into the documentation : https://cloud.google.com/run/docs/authenticating/developers
 gcloud beta run services proxy selenium-standalone --project avisia-traffic-generator --port=4444
-
-# Deploy with 8 concurrent sessions
-gcloud run deploy standalone-chrome \
-  --image=selenium/standalone-chrome \
-  --allow-unauthenticated \
-  --port=4444 \
-  --cpu 8 \
-  --memory=16Gi \
-  --clear-vpc-connector \
-  --ingress=all \
-  --region=europe-west1 \
-  --project=avisia-traffic-generator \
-  --set-env-vars SE_NODE_MAX_SESSIONS=8
 ```
 
 You can follow the live web session when the algo run on the remote webdriver 
@@ -116,7 +103,7 @@ You can deploy the webdriver if needed
 ```bash
 # Deploy with 8 concurrent sessions
 gcloud run deploy standalone-chrome \
-  --image=selenium/standalone-chrome \
+  --image=selenium/standalone-chrome:114.0 \
   --allow-unauthenticated \
   --port=4444 \
   --cpu 8 \

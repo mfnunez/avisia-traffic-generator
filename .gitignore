@@ -144,4 +144,4 @@ config.yml
 secrets/
 
 # DS_Store
-.DS_Store/
+.DS_Store

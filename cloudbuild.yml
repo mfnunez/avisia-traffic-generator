@@ -1,10 +1,10 @@
  steps:
  # Build the container image
  - name: 'gcr.io/cloud-builders/docker'
-   args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$COMMIT_SHA', '.']
+   args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA', '.']
  # Push the container image to Artifact Registry
  - name: 'gcr.io/cloud-builders/docker'
-   args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$COMMIT_SHA']
+   args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA']
  # Deploy container image to Cloud Run Chrome
  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
    entrypoint: gcloud
@@ -14,7 +14,7 @@
    - 'deploy'
    - 'chrome-exec-dev'
    - '--image'
-   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$COMMIT_SHA'
+   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
    - '--region'
    - 'europe-west1'
    - '--set-env-vars'
@@ -35,7 +35,7 @@
    - 'deploy'
    - 'firefox-exec-dev'
    - '--image'
-   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$COMMIT_SHA'
+   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
    - '--region'
    - 'europe-west1'
    - '--set-env-vars'
@@ -48,5 +48,5 @@
    - '1G'
    - '--service-account=run-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com'
  images:
- - 'gcr.io/$PROJECT_ID/selenium-calling-dev/selenium-calling:$COMMIT_SHA'
+ - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
  

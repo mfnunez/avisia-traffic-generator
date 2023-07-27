@@ -18,7 +18,7 @@
    - '--region'
    - 'europe-west1'
    - '--set-env-vars'
-   - 'WEBDRIVER_HOST=https://standalone-firefox-dev-2e6uhopbea-ew.a.run.app/wd/hub'
+   - 'WEBDRIVER_HOST=https://standalone-chrome-dev-2e6uhopbea-ew.a.run.app/wd/hub'
    - '--set-env-vars'
    - 'WEBDRIVER_REMOTE=YES'
    - '--set-env-vars'

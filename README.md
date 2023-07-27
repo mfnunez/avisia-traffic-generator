@@ -101,18 +101,18 @@ gcloud run jobs deploy chrome-exec \
 
 You can deploy the webdriver if needed
 ```bash
-# Deploy with 8 concurrent sessions
+# Deploy with 1 concurrent session
 gcloud run deploy standalone-chrome \
   --image=selenium/standalone-chrome:114.0 \
   --allow-unauthenticated \
   --port=4444 \
-  --cpu 8 \
-  --memory=16Gi \
+  --cpu 1 \
+  --memory=2Gi \
   --clear-vpc-connector \
   --ingress=all \
   --region=europe-west1 \
   --project=avisia-traffic-generator \
-  --set-env-vars SE_NODE_MAX_SESSIONS=8
+  --set-env-vars SE_NODE_MAX_SESSIONS=1
 ```
 
 ## Useful

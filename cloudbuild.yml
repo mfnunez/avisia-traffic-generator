@@ -26,27 +26,6 @@
    - '--memory'
    - '1G'
    - '--service-account=run-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com'
-# Deploy container image to Cloud Run Firefox
- - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
-   entrypoint: gcloud
-   args:
-   - 'run'
-   - 'jobs'
-   - 'deploy'
-   - 'firefox-exec-dev'
-   - '--image'
-   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
-   - '--region'
-   - 'europe-west1'
-   - '--set-env-vars'
-   - 'WEBDRIVER_HOST=https://standalone-firefox-dev-2e6uhopbea-ew.a.run.app/wd/hub'
-   - '--set-env-vars'
-   - 'WEBDRIVER_REMOTE=YES'
-   - '--set-env-vars'
-   - 'WEBDRIVER_TYPE=FIREFOX'
-   - '--memory'
-   - '1G'
-   - '--service-account=run-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com'
  images:
  - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
  

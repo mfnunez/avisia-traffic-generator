@@ -26,6 +26,14 @@
    - '--memory'
    - '1G'
    - '--service-account=run-selenium-dev@avisia-traffic-generator.iam.gserviceaccount.com'
+   - '--tasks'
+   - '1'
+   - '--max-retries'
+   - '0'
+   - '--task-timeout'
+   - '9m'
+   - '--parallelism'
+   - '0'
  images:
  - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
  

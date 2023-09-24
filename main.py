@@ -1,14 +1,15 @@
 # # Avisia Web Traffic
 
 # ## Start browser
+import logging
+from os import environ as env
+from pathlib import Path
+from time import perf_counter
+
+import pandas as pd
+from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-import pandas as pd
-import logging
-from pathlib import Path
-from os import environ as env
-
-from dotenv import load_dotenv
 
 import toolbox as toolbox
 
@@ -69,13 +70,15 @@ city = user_informations.loc[0, 'city']
 # Page Nav
 npage = 1
 next = "continue"
+elapsed = 0
 
 # Configure logging
 logging.basicConfig(filename='logs/navigation.log', level=logging.INFO, format='%(asctime)s %(levelname)s: %(message)s')
 
 # Navigation
+start = perf_counter()
 logging.info("NAVIGATION START")
-while next == "continue":
+while (next == "continue") and (elapsed < 480):
     try:
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)
@@ -98,7 +101,7 @@ while next == "continue":
         elif page == 'Account':
             # Go back on homepage
             driver.find_element(By.CSS_SELECTOR, "#_desktop_logo > a > img").click()
-                
+            
     except Exception as e:
         logging.error(f'An error occurred: {e}')
 
@@ -106,9 +109,12 @@ while next == "continue":
     if page == 'OrderConfirmation':
         next = "end"
         logging.info("Order confirmed >> NAVIGATION END")
-        driver.quit()
         break
     else:
         next = "continue"
         npage+=1
+        end = perf_counter()
+        elapsed = (end - start)
         continue
+
+driver.quit()

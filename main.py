@@ -84,29 +84,40 @@ start = perf_counter()
 logging.info("NAVIGATION START")
 while (next == "continue") and (elapsed < 480):
     try:
+        print("In try")
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)
         if page == 'Homepage':
+            print("In home")
             toolbox.HomepageNavigation(driver,vars()[actions],email,password)
         elif page == 'Category':
+            print("In Cat")
             toolbox.CategoryPageNavigation(driver,vars()[actions],email,password)
         elif page == 'ProductPage':
+            print("In Pdt")
             toolbox.ProductPageNavigation(driver,vars()[actions],parameters,size,email,password)
         elif page == 'Modal':
+            print("In Modal")
             toolbox.ModalNavigation(driver,parameters,size)
         elif page == 'Cart':
+            print("In Cart")
             toolbox.CartNavigation(driver,vars()[actions],parameters,email,password)
         elif page == 'ConfirmAddToCart':
+            print("In ConfirmAddToCart")
             toolbox.ConfirmAddToCartNavigation(driver,parameters)
         elif page == 'OrderPage':
+            print("In OrderPage")
             toolbox.CheckoutNavigation(driver,account,gender,firstname,lastname,email,password,birthdate,address,postcode,city)
         elif page == 'Connexion':
+            print("In Connexion")
             toolbox.ConnexionNavigation(driver,vars()[actions],account,email,password,gender,firstname,lastname,birthdate)
         elif page == 'Account':
+            print("In Account")
             # Go back on homepage
             driver.find_element(By.CSS_SELECTOR, "#_desktop_logo > a > img").click()
             
     except Exception as e:
+        print("Error")
         logging.error(f'An error occurred: {e}')
 
     driver.implicitly_wait(3)

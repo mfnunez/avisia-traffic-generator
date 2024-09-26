@@ -81,8 +81,9 @@ logging.info("NAVIGATION START")
 while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
+        print(driver)
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
-        print(page, actions,parameters )
+        print(f"page {page}, Action {actions}, Parameters {parameters}" )
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)
         if page == 'Homepage':
             print("In home")

@@ -114,7 +114,7 @@ while (next == "continue") and (elapsed < 480):
             driver.find_element(By.CSS_SELECTOR, "#_desktop_logo > a > img").click()
             
     except Exception as e:
-        print("Error")
+        print("Error", e)
         logging.error(f'An error occurred: {e}')
 
     driver.implicitly_wait(3)

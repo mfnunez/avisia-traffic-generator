@@ -174,40 +174,40 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
 
     current_url = driver.current_url
     # define the URLs for different pages
-    categorypage_url = "https:\/\/avisia-tools\.fr\/site-formation-ecommerce\/\d+-(\w+)"
-    productpage_url = "https:\/\/avisia-tools\.fr\/site-formation-ecommerce\/\S+\/\d+-\S+\.html"
+    categorypage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\d+-(\w+)"
+    productpage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\S+\/\d+-\S+\.html"
 
-    if current_url == "https://avisia-tools.fr/site-formation-ecommerce/connexion?back=my-account":
+    if current_url == "https://formation-ecommerce.avisia.fr/connexion?back=my-account":
         # if the user is on the login page, set the page name as 'Connexion' and get the file and params
         page = 'Connexion'
         file = pagesnav_actions[pagesnav_actions['Page'] == page]['file'].to_string(index=False)
         params = ''
         logging.info(f"Page : {page}")
-    elif current_url == "https://avisia-tools.fr/site-formation-ecommerce/panier?action=show":
+    elif current_url == "https://formation-ecommerce.avisia.fr/panier?action=show":
         # if the user is on the cart page, set the page name as 'Cart' and get the file and params
         page = 'Cart'
         file = pagesnav_actions[pagesnav_actions['Page'] == page]['file'].to_string(index=False)
         params = conversion_actions[conversion_actions['Page']==page] 
         logging.info(f"Page : {page}")
-    elif current_url == "https://avisia-tools.fr/site-formation-ecommerce/commande":
+    elif current_url == "https://formation-ecommerce.avisia.fr/commande":
         # if the user is on the order page, set the page name as 'OrderPage' and get the file and params
         page = 'OrderPage'
         file = pagesnav_actions[pagesnav_actions['Page'] == page]['file'].to_string(index=False)
         params = ''
         logging.info(f"Page : {page}")
-    elif "https://avisia-tools.fr/site-formation-ecommerce/confirmation-commande" in current_url:
+    elif "https://formation-ecommerce.avisia.fr/confirmation-commande" in current_url:
         # if the user is on the order confirmation page, set the page name as 'OrderConfirmation' and get the file and params
         page = 'OrderConfirmation'
         file = ''
         params = ''
         logging.info(f"Page : {page}")
-    elif current_url == "https://avisia-tools.fr/site-formation-ecommerce/mon-compte":
+    elif current_url == "https://formation-ecommerce.avisia.fr/mon-compte":
         # if the user is on the order account page, set the page name as 'Account' and get the file and params
         page = 'Account'
         file = ''
         params = ''
         logging.info(f"Page : {page}")
-    elif current_url == "https://avisia-tools.fr/site-formation-ecommerce/":
+    elif current_url == "https://formation-ecommerce.avisia.fr":
         if is_element_visible(driver, ".modal-content") and is_element_visible(driver, "#myModalLabel"):
             # if the user has added a product to the cart and is confirming the addition, set the page name as 'ConfirmAddToCart' and get the params
             page = 'ConfirmAddToCart'    

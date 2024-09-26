@@ -49,7 +49,7 @@ else:
     driver = local_webdriver(env['WEBDRIVER_HOST'])
 
 driver.implicitly_wait(2) # seconds
-driver.get("https://avisia-tools.fr/site-formation-ecommerce/")
+driver.get("https://formation-ecommerce.avisia.fr")
 
 # Init
 pagesnav_actions_file=pagesnav_actions

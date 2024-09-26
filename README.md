@@ -1,6 +1,6 @@
 # Avisia Web Traffic
 
-Simulate web traffic on the Avisia ecommerce training [website](https://avisia-tools.fr/site-formation-ecommerce/).
+Simulate web traffic on the Avisia ecommerce training [website](https://formation-ecommerce.avisia.fr).
 
 ## Getting Started
 

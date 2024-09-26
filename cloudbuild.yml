@@ -1,10 +1,10 @@
  steps:
  # Build the container image
  - name: 'gcr.io/cloud-builders/docker'
-   args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA', '.']
+   args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling${_ENV}/selenium-calling:$SHORT_SHA', '.']
  # Push the container image to Artifact Registry
  - name: 'gcr.io/cloud-builders/docker'
-   args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA']
+   args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling${_ENV}/selenium-calling:$SHORT_SHA']
  # Deploy container image to Cloud Run Chrome
  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
    entrypoint: gcloud
@@ -12,13 +12,13 @@
    - 'run'
    - 'jobs'
    - 'deploy'
-   - 'chrome-exec-dev'
+   - '${_JOB_NAME}'
    - '--image'
-   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
+   - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling${_ENV}/selenium-calling:$SHORT_SHA'
    - '--region'
    - 'europe-west1'
    - '--set-env-vars'
-   - 'WEBDRIVER_HOST=https://standalone-chrome-dev-2e6uhopbea-ew.a.run.app/wd/hub'
+   - 'WEBDRIVER_HOST=${_WEBDRIVER}/wd/hub'
    - '--set-env-vars'
    - 'WEBDRIVER_REMOTE=YES'
    - '--set-env-vars'
@@ -35,5 +35,5 @@
    - '--parallelism'
    - '0'
  images:
- - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling-dev/selenium-calling:$SHORT_SHA'
+ - 'europe-west1-docker.pkg.dev/$PROJECT_ID/selenium-calling${_ENV}/selenium-calling:$SHORT_SHA'
  

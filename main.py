@@ -29,6 +29,9 @@ conversion_actions = pd.read_json(base_path / 'conversion_actions.json')    # Ca
 cart_actions = pd.read_json(base_path / 'cart_actions.json')                # Cart actions
 user_informations = pd.read_json(base_path / 'user_informations.json')      # User information
 
+capabilities = {
+    "timeout": 30  # Set the timeout to 30 seconds
+}
 
 ## COMPILATION #################
 
@@ -43,7 +46,8 @@ else:
 if env['WEBDRIVER_REMOTE']:
     driver = webdriver.Remote(
         command_executor=env['WEBDRIVER_HOST'], # 'http://host.docker.internal:4444/wd/hub'
-        options=remote_webdriver()
+        options=remote_webdriver(), 
+        desired_capabilities=capabilities
     )
 else:
     driver = local_webdriver(env['WEBDRIVER_HOST'])

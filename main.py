@@ -20,7 +20,7 @@ load_dotenv()
 pd.set_option('display.max_colwidth', None)
 base_path = Path('parameter files')
 
-hp_actions = pd.read_json(base_path / 'homepage_actions.json')              # Homepage
+homepaage_actions = pd.read_json(base_path / 'homepage_actions.json')              # Homepage
 category_actions = pd.read_json(base_path / 'category_actions.json')        # Category page
 productpage_actions = pd.read_json(base_path / 'productpage_actions.json')  # Product Page
 connexion_actions = pd.read_json(base_path / 'connexion_actions.json')      # Connexion Page
@@ -54,6 +54,8 @@ driver.get("https://formation-ecommerce.avisia.fr")
 # Init
 pagesnav_actions_file=pagesnav_actions
 
+print(pagesnav_actions_file)
+
 # Parameters
 size = user_informations.loc[0, 'size']
 email = user_informations.loc[0, 'email']
@@ -82,7 +84,10 @@ while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
         print(driver)
+        print(toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions))
+
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
+
         print(f"page {page}, Action {actions}, Parameters {parameters}" )
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)
         if page == 'Homepage':

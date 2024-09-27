@@ -173,7 +173,6 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
     '''Define the file to select according to the web page'''
 
     current_url = driver.current_url
-    print(current_url)
     # define the URLs for different pages
     categorypage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\d+-(\w+)"
     productpage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\S+\/\d+-\S+\.html"
@@ -209,23 +208,19 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
         params = ''
         logging.info(f"Page : {page}")
     elif current_url == "https://formation-ecommerce.avisia.fr/":
-        print('yes1')
         if is_element_visible(driver, ".modal-content") and is_element_visible(driver, "#myModalLabel"):
             # if the user has added a product to the cart and is confirming the addition, set the page name as 'ConfirmAddToCart' and get the params
-            print('yes2')
             page = 'ConfirmAddToCart'    
             file = ''
             params = conversion_actions[conversion_actions['Page']==page] 
             logging.info(f"Page : {page}")
         elif is_element_visible(driver, ".modal-content"):
-            print('yes3')
             # if a modal is open on the page, set the page name as 'Modal' and get the params
             page = 'Modal'    
             file = ''
             params = conversion_actions[conversion_actions['Page']==page] 
             logging.info(f"Page : {page}")
         else:
-            print('yes4')
             # if the user is on the homepage, set the page name as 'Homepage' and get the file and params
             page = 'Homepage'
             file = pagesnav_actions[pagesnav_actions['Page'] == page]['file'].to_string(index=False)
@@ -262,7 +257,6 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
             logging.info(f"Page : {page}")
     
     # Return the determined page, file, and parameters.
-    print(page, file, params)
     return page, file, params
 
 

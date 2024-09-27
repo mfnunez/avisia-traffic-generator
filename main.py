@@ -10,7 +10,6 @@ import pandas as pd
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 
 import toolbox as toolbox
 
@@ -30,10 +29,6 @@ conversion_actions = pd.read_json(base_path / 'conversion_actions.json')    # Ca
 cart_actions = pd.read_json(base_path / 'cart_actions.json')                # Cart actions
 user_informations = pd.read_json(base_path / 'user_informations.json')      # User information
 
-
-capabilities = DesiredCapabilities.CHROME.copy()
-capabilities['timeouts'] = {'implicit': 30000, 'pageLoad': 30000, 'script': 30000}
-
 ## COMPILATION #################
 
 # Driver
@@ -47,8 +42,7 @@ else:
 if env['WEBDRIVER_REMOTE']:
     driver = webdriver.Remote(
         command_executor=env['WEBDRIVER_HOST'], # 'http://host.docker.internal:4444/wd/hub'
-        options=remote_webdriver(), 
-        desired_capabilities=capabilities
+        options=remote_webdriver()
     )
 else:
     driver = local_webdriver(env['WEBDRIVER_HOST'])
@@ -85,45 +79,30 @@ start = perf_counter()
 logging.info("NAVIGATION START")
 while (next == "continue") and (elapsed < 480):
     try:
-        print("In try")
-        print(driver)
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         
-        print("FileSelector passed")
-        driver.implicitly_wait(3)
-
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)
         if page == 'Homepage':
-            print("In home")
             toolbox.HomepageNavigation(driver,vars()[actions],email,password)
         elif page == 'Category':
-            print("In Cat")
             toolbox.CategoryPageNavigation(driver,vars()[actions],email,password)
         elif page == 'ProductPage':
-            print("In Pdt")
             toolbox.ProductPageNavigation(driver,vars()[actions],parameters,size,email,password)
         elif page == 'Modal':
-            print("In Modal")
             toolbox.ModalNavigation(driver,parameters,size)
         elif page == 'Cart':
-            print("In Cart")
             toolbox.CartNavigation(driver,vars()[actions],parameters,email,password)
         elif page == 'ConfirmAddToCart':
-            print("In ConfirmAddToCart")
             toolbox.ConfirmAddToCartNavigation(driver,parameters)
         elif page == 'OrderPage':
-            print("In OrderPage")
             toolbox.CheckoutNavigation(driver,account,gender,firstname,lastname,email,password,birthdate,address,postcode,city)
         elif page == 'Connexion':
-            print("In Connexion")
             toolbox.ConnexionNavigation(driver,vars()[actions],account,email,password,gender,firstname,lastname,birthdate)
         elif page == 'Account':
-            print("In Account")
             # Go back on homepage
             driver.find_element(By.CSS_SELECTOR, "#_desktop_logo > a > img").click()
             
     except Exception as e:
-        print("Error", e)
         logging.error(f'An error occurred: {e}')
 
     driver.implicitly_wait(3)

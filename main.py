@@ -83,6 +83,7 @@ logging.info("NAVIGATION START")
 while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
+        driver.implicitly_wait(3)
         print(driver)
         print(toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions))
 

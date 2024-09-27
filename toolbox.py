@@ -208,7 +208,7 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
         file = ''
         params = ''
         logging.info(f"Page : {page}")
-    elif current_url == "https://formation-ecommerce.avisia.fr":
+    elif current_url == "https://formation-ecommerce.avisia.fr/":
         print('yes1')
         if is_element_visible(driver, ".modal-content") and is_element_visible(driver, "#myModalLabel"):
             # if the user has added a product to the cart and is confirming the addition, set the page name as 'ConfirmAddToCart' and get the params

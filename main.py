@@ -87,7 +87,6 @@ while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
         print(driver)
-        print(toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions))
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         
         print("FileSelector passed")

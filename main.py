@@ -10,6 +10,7 @@ import pandas as pd
 from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 
 import toolbox as toolbox
 
@@ -29,6 +30,9 @@ conversion_actions = pd.read_json(base_path / 'conversion_actions.json')    # Ca
 cart_actions = pd.read_json(base_path / 'cart_actions.json')                # Cart actions
 user_informations = pd.read_json(base_path / 'user_informations.json')      # User information
 
+
+capabilities = DesiredCapabilities.CHROME.copy()
+capabilities['timeouts'] = {'implicit': 30000, 'pageLoad': 30000, 'script': 30000}
 
 ## COMPILATION #################
 
@@ -83,7 +87,7 @@ while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
         print(driver)
-
+        print(toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions))
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         
         print("FileSelector passed")

@@ -53,8 +53,7 @@ driver.get("https://formation-ecommerce.avisia.fr")
 
 # Init
 pagesnav_actions_file=pagesnav_actions
-
-print(pagesnav_actions_file)
+page = None
 
 # Parameters
 size = user_informations.loc[0, 'size']
@@ -83,11 +82,10 @@ logging.info("NAVIGATION START")
 while (next == "continue") and (elapsed < 480):
     try:
         print("In try")
-        driver.implicitly_wait(3)
         print(driver)
-        print(toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions))
 
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
+        driver.implicitly_wait(3)
 
         print(f"page {page}, Action {actions}, Parameters {parameters}" )
         logging.info("Page" + str(npage) + " - NEXT ACTION : Continue on page " + page)

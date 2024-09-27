@@ -173,6 +173,7 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
     '''Define the file to select according to the web page'''
 
     current_url = driver.current_url
+    print(current_url)
     # define the URLs for different pages
     categorypage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\d+-(\w+)"
     productpage_url = "https:\/\/formation-ecommerce\.avisia\.fr\/\S+\/\d+-\S+\.html"
@@ -257,6 +258,7 @@ def FileSelector(driver,pagesnav_actions,conversion_actions):
             logging.info(f"Page : {page}")
     
     # Return the determined page, file, and parameters.
+    print(page, file, params)
     return page, file, params
 
 

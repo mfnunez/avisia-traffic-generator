@@ -47,7 +47,8 @@ else:
 if env['WEBDRIVER_REMOTE']:
     driver = webdriver.Remote(
         command_executor=env['WEBDRIVER_HOST'], # 'http://host.docker.internal:4444/wd/hub'
-        options=remote_webdriver()
+        options=remote_webdriver(), 
+        desired_capabilities=capabilities
     )
 else:
     driver = local_webdriver(env['WEBDRIVER_HOST'])
@@ -57,7 +58,6 @@ driver.get("https://formation-ecommerce.avisia.fr")
 
 # Init
 pagesnav_actions_file=pagesnav_actions
-page = "Homepage"
 
 # Parameters
 size = user_informations.loc[0, 'size']

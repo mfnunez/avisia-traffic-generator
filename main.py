@@ -85,6 +85,7 @@ while (next == "continue") and (elapsed < 480):
         print(driver)
 
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
+        print("FileSelector passed")
         driver.implicitly_wait(3)
 
         print(f"page {page}, Action {actions}, Parameters {parameters}" )

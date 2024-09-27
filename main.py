@@ -53,7 +53,7 @@ driver.get("https://formation-ecommerce.avisia.fr")
 
 # Init
 pagesnav_actions_file=pagesnav_actions
-page = 'Homepage'
+
 
 # Parameters
 size = user_informations.loc[0, 'size']

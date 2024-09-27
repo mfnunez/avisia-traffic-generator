@@ -20,7 +20,7 @@ load_dotenv()
 pd.set_option('display.max_colwidth', None)
 base_path = Path('parameter files')
 
-homepaage_actions = pd.read_json(base_path / 'homepage_actions.json')              # Homepage
+homepage_actions = pd.read_json(base_path / 'homepage_actions.json')        # Homepage
 category_actions = pd.read_json(base_path / 'category_actions.json')        # Category page
 productpage_actions = pd.read_json(base_path / 'productpage_actions.json')  # Product Page
 connexion_actions = pd.read_json(base_path / 'connexion_actions.json')      # Connexion Page

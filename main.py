@@ -2,6 +2,7 @@
 
 # ## Start browser
 import logging
+import random
 from os import environ as env
 from pathlib import Path
 from time import perf_counter
@@ -71,13 +72,25 @@ npage = 1
 next = "continue"
 elapsed = 0
 
+# User behavior profiles for realistic traffic simulation
+user_profiles = [
+    {'name': 'bouncer', 'weight': 0.20, 'max_pages': random.randint(1, 3), 'conversion': 0.0},
+    {'name': 'browser', 'weight': 0.50, 'max_pages': random.randint(4, 15), 'conversion': 0.05},
+    {'name': 'buyer', 'weight': 0.30, 'max_pages': random.randint(5, 25), 'conversion': 0.40}
+]
+
+# Select profile for this session
+profile = random.choices(user_profiles, weights=[p['weight'] for p in user_profiles])[0]
+max_pages = profile['max_pages']
+will_convert = random.random() < profile['conversion']
+
 # Configure logging
 logging.basicConfig(filename='logs/navigation.log', level=logging.INFO, format='%(asctime)s %(levelname)s: %(message)s')
 
 # Navigation
 start = perf_counter()
-logging.info("NAVIGATION START")
-while (next == "continue") and (elapsed < 480):
+logging.info(f"NAVIGATION START - User profile: {profile['name']}, Max pages: {max_pages}, Will convert: {will_convert}")
+while (next == "continue") and (elapsed < 480) and (npage <= max_pages):
     try:
         page,actions,parameters = toolbox.FileSelector(driver,pagesnav_actions_file,conversion_actions)
         
@@ -95,7 +108,13 @@ while (next == "continue") and (elapsed < 480):
         elif page == 'ConfirmAddToCart':
             toolbox.ConfirmAddToCartNavigation(driver,parameters)
         elif page == 'OrderPage':
-            toolbox.CheckoutNavigation(driver,account,gender,firstname,lastname,email,password,birthdate,address,postcode,city)
+            if will_convert:
+                toolbox.CheckoutNavigation(driver,account,gender,firstname,lastname,email,password,birthdate,address,postcode,city)
+            else:
+                # Cart abandoned at checkout (realistic user behavior)
+                next = "end"
+                logging.info(f"Cart abandoned at checkout (User profile: {profile['name']}) >> NAVIGATION END")
+                break
         elif page == 'Connexion':
             toolbox.ConnexionNavigation(driver,vars()[actions],account,email,password,gender,firstname,lastname,birthdate)
         elif page == 'Account':
@@ -108,7 +127,7 @@ while (next == "continue") and (elapsed < 480):
     driver.implicitly_wait(3)
     if page == 'OrderConfirmation':
         next = "end"
-        logging.info("Order confirmed >> NAVIGATION END")
+        logging.info(f"Order confirmed (User profile: {profile['name']}) >> NAVIGATION END")
         break
     else:
         next = "continue"
@@ -116,5 +135,13 @@ while (next == "continue") and (elapsed < 480):
         end = perf_counter()
         elapsed = (end - start)
         continue
+
+# Log reason for navigation end
+if npage > max_pages:
+    logging.info(f"Max pages reached ({npage-1}/{max_pages}) - User profile: {profile['name']} >> NAVIGATION END")
+elif elapsed >= 480:
+    logging.info(f"Timeout reached ({elapsed:.0f}s) - User profile: {profile['name']} >> NAVIGATION END")
+elif page != 'OrderConfirmation' and next == "end":
+    logging.info(f"Session ended early - Pages visited: {npage-1}, User profile: {profile['name']} >> NAVIGATION END")
 
 driver.quit()
